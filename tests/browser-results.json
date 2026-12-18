@@ -1,0 +1,17 @@
+{
+  "webgl": true,
+  "page_errors": [],
+  "console_errors": [],
+  "selection": true,
+  "pause": true,
+  "feeding": true,
+  "add_fry": true,
+  "skip_day": true,
+  "filter_search": true,
+  "camera_follow": true,
+  "glb_download": true,
+  "csv_download": "RoguePond-population.csv",
+  "backup_import": true,
+  "reload_persistence": true,
+  "mobile_no_horizontal_overflow": true
+}

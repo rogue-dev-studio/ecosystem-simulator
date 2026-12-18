@@ -1,0 +1,300 @@
+{
+  "simulation": {
+    "days": 120,
+    "births": 72,
+    "population": 84,
+    "eggs": 0,
+    "deaths": 0,
+    "passed": true
+  },
+  "geometry": [
+    {
+      "label": "koi body",
+      "vertices": 1289,
+      "triangles": 2496,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "koi Caudal fin",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "koi Dorsal fin",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "koi Anal fin",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "koi Pectoral -1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "koi Pelvic -1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "koi Pectoral 1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "koi Pelvic 1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "goldfish body",
+      "vertices": 1289,
+      "triangles": 2496,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "goldfish Caudal fin",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "goldfish Dorsal fin",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "goldfish Anal fin",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "goldfish Pectoral -1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "goldfish Pelvic -1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "goldfish Pectoral 1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "goldfish Pelvic 1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "shubunkin body",
+      "vertices": 1289,
+      "triangles": 2496,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "shubunkin Caudal fin",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "shubunkin Dorsal fin",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "shubunkin Anal fin",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "shubunkin Pectoral -1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "shubunkin Pelvic -1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "shubunkin Pectoral 1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "shubunkin Pelvic 1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "carp body",
+      "vertices": 1289,
+      "triangles": 2496,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 0,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "carp Caudal fin",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "carp Dorsal fin",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "carp Anal fin",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "carp Pectoral -1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "carp Pelvic -1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "carp Pectoral 1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "label": "carp Pelvic 1",
+      "vertices": 169,
+      "triangles": 300,
+      "degenerate": 0,
+      "badNormals": 0,
+      "boundaryEdges": 36,
+      "nonmanifoldEdges": 0
+    }
+  ]
+}

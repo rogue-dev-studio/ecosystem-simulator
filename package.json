@@ -1,0 +1,17 @@
+{
+  "name": "rogue-pond",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RoguePond — Simulasi ekosistem kolam 3D real-time berbasis browser dengan Three.js.",
+  "license": "MIT",
+  "homepage": "https://rogue-dev-studio.github.io/ecosystem-simulator/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rogue-dev-studio/ecosystem-simulator.git"
+  },
+  "scripts": {
+    "test": "node tests/test.mjs",
+    "serve": "python -m http.server 8080"
+  }
+}

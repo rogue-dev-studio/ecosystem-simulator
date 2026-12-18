@@ -1,0 +1,4 @@
+* text=auto
+assets/** binary
+*.png binary
+*.glb binary
