@@ -1,0 +1,20 @@
+{
+  "full": {
+    "tri": 230248,
+    "masked": 14,
+    "clips": 98,
+    "vertices": 128060
+  },
+  "mid": {
+    "tri": 33723,
+    "masked": 14,
+    "clips": 98,
+    "vertices": 21731
+  },
+  "low": {
+    "tri": 15578,
+    "masked": 14,
+    "clips": 98,
+    "vertices": 10991
+  }
+}

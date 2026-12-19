@@ -18,8 +18,9 @@ export function createFish(s,species='koi',opts={},rng=Math.random){
  const f={id,name:opts.name||NAMES[(id-1)%NAMES.length]+(id>NAMES.length?' '+id:''),species,sex,age:opts.age??(def.maturity+90+rng()*600),hunger:25+rng()*18,health:95+rng()*5,genes:g,parents:opts.parents||[],generation:opts.generation||1,cooldown:opts.cooldown??(3+rng()*12),x:(rng()-.5)*6,z:(rng()-.5)*3.8,depth:-.17-rng()*.4,heading:rng()*Math.PI*2};
  s.fish.push(f);return f
 }
+export const DEFAULT_AUDIO_CHANNELS={lin:{enabled:true,volume:.85},water:{enabled:true,volume:1},weather:{enabled:true,volume:1},wildlife:{enabled:true,volume:1},sfx:{enabled:true,volume:1}};
 export function newState(now=Date.now(),rng=seeded(991)){
- const s={version:1,simTime:now,fish:[],eggs:[],nextId:1,nextEgg:1,events:[],water:{temp:24.5,oxygen:8.1,quality:96,algae:28,waste:7,ph:7.3},settings:{speed:1,autoFeed:true,feedingHours:8,filter:true,aerator:true,breeding:true,paused:false,lighting:'day',quality:'high'},lastFeedTime:now,feedKg:0,births:0,deaths:0};
+ const s={version:1,simTime:now,fish:[],eggs:[],nextId:1,nextEgg:1,events:[],water:{temp:24.5,oxygen:8.1,quality:96,algae:28,waste:7,ph:7.3},settings:{speed:1,autoFeed:true,feedingHours:8,filter:true,aerator:true,breeding:true,paused:false,lighting:'day',quality:'high',sound:true,volume:0.65,weather:'auto',aspect:'free',hideLeft:false,hideRight:false,hideBottom:false,audioChannels:{lin:{enabled:true,volume:0.85},water:{enabled:true,volume:1},weather:{enabled:true,volume:1},wildlife:{enabled:true,volume:1},sfx:{enabled:true,volume:1}},linSubtitle:true},lastFeedTime:now,feedKg:0,births:0,deaths:0};
  const start=[['koi','F','#f3eee1','#e66a31','#25292c'],['koi','M','#eed7aa','#d64927','#eeb34a'],['koi','F','#e8e8e2','#242c39','#db6530'],['koi','M','#e7a938','#f2e1be','#a56b2b'],['koi','F','#f0e4cf','#d43a23','#5a3932'],['koi','M','#e2ba87','#ce672a','#262b28'],['goldfish','M','#ef942a','#f2c447','#ed5030'],['goldfish','F','#f1742e','#fbd17a','#e84423'],['shubunkin','F','#adb8c2','#dc7835','#343b43'],['shubunkin','M','#d7ded9','#f4a347','#383849'],['carp','M','#a59566','#77694c','#4f5242'],['carp','F','#b29b64','#887b4e','#625e40']];
  start.forEach(([species,sex,base,patch,accent],i)=>createFish(s,species,{sex,age:SPECIES[species].maturity+200+i*90,genes:{base,patch,accent,pattern:species==='carp'?'solid':'spotted',seed:77+i*67}},rng));
  event(s,'Ekosistem kolam dimulai.','success');return s
@@ -34,17 +35,19 @@ export function feed(s,amount=.035,manual=true){
  return true
 }
 function inherit(a,b,rng){const pick=k=>rng()<.45?a.genes[k]:rng()<.82?b.genes[k]:mix(a.genes[k],b.genes[k]);return{base:pick('base'),patch:pick('patch'),accent:pick('accent'),pattern:rng()<.8?(rng()<.5?a.genes.pattern:b.genes.pattern):'spotted',seed:Math.floor(rng()*2147483647)}}
-export function advance(s,seconds,rng=Math.random){
+export function advance(s,seconds,rng=Math.random,weatherId=null){
  if(!Number.isFinite(seconds)||seconds<=0)return;
  // bounded integration at 1h or less; preserves growth and scheduled feeding at fast rates.
+ const wMode=weatherId||s.settings.weather||'auto';
+ const rainFactor=wMode==='storm'?1.1:wMode==='heavy'?1.0:wMode==='rain'?.7:wMode==='drizzle'?.35:wMode==='auto'?.15:0;
  let left=Math.min(seconds,DAY*120);
  while(left>0){const dt=Math.min(left,3600),d=dt/DAY,h=dt/3600;left-=dt;s.simTime+=dt*1000;
- const w=s.water,load=s.fish.reduce((v,f)=>v+lengthOf(f)/50,0),dayPhase=(new Date(s.simTime).getHours()+new Date(s.simTime).getMinutes()/60),target=23.7+1.6*Math.cos((dayPhase-14)*Math.PI/12);
+ const w=s.water,load=s.fish.reduce((v,f)=>v+lengthOf(f)/50,0),dayPhase=(new Date(s.simTime).getHours()+new Date(s.simTime).getMinutes()/60),target=23.7+1.6*Math.cos((dayPhase-14)*Math.PI/12)-rainFactor*1.1;
  w.temp+=(target-w.temp)*Math.min(1,h*.15);
  w.waste=clamp(w.waste+(load*.025-(s.settings.filter?.98:.03))*h,0,100);
  w.algae=clamp(w.algae+(w.waste*.002+.025-load*.007)*h,0,100);
  w.quality=clamp(100-w.waste*.86-w.algae*.10,0,100);
- w.oxygen=clamp(w.oxygen+((s.settings.aerator?8.6:6.9)-load*.11-w.waste*.027-w.oxygen)*Math.min(1,h*.16),0,10);
+ w.oxygen=clamp(w.oxygen+((s.settings.aerator?8.6:6.9)+rainFactor*.45-load*.11-w.waste*.027-w.oxygen)*Math.min(1,h*.16),0,10);
  w.ph=clamp(7.35+(w.algae-25)*.008-w.waste*.004,6,9);
  if(s.settings.autoFeed&&s.simTime-s.lastFeedTime>=s.settings.feedingHours*3600000&&s.fish.length){feed(s,s.fish.length*.0024,false);event(s,'Auto feeder memberi pakan.','feed')}
  for(const f of s.fish){f.age+=d;f.cooldown=Math.max(0,f.cooldown-d);const grazed=Math.min(w.algae*.0016,h*.95);w.algae=Math.max(0,w.algae-grazed*.12);f.hunger=clamp(f.hunger+h*.95-grazed,0,100);let stress=(f.hunger>80?.35:0)+(w.oxygen<4?.6:0)+(w.quality<45?.35:0);f.health=clamp(f.health+(stress?-stress:.12)*h,0,100)}
@@ -63,5 +66,9 @@ export function validateState(s){const num=x=>typeof x==='number'&&Number.isFini
  if(!['temp','oxygen','quality','algae','waste','ph'].every(k=>num(s.water[k]))||!['lastFeedTime','feedKg','births','deaths'].every(k=>num(s[k])))return false;
  for(const e of s.eggs){if(!SPECIES[e.species]||!Number.isInteger(e.count)||e.count<0||e.count>LIMIT||!num(e.remaining)||!num(e.x)||!num(e.z)||!e.mother?.genes||!e.father?.genes||![e.mother,e.father].every(p=>['base','patch','accent'].every(k=>hex(p.genes[k]))&&num(p.id)&&num(p.generation)))return false}
  if(s.eggs.length>LIMIT||s.fish.length+s.eggs.reduce((n,e)=>n+e.count,0)>LIMIT||s.nextId<=Math.max(0,...ids)||!s.events.every(e=>typeof e.text==='string'&&num(e.at)))return false;
- return [1,60,600,3600,21600,86400].includes(s.settings.speed)&&num(s.settings.feedingHours)&&s.settings.feedingHours>0
+ const soundOk=s.settings.sound===undefined||typeof s.settings.sound==='boolean',volumeOk=s.settings.volume===undefined||(num(s.settings.volume)&&s.settings.volume>=0&&s.settings.volume<=1),weatherOk=s.settings.weather===undefined||['auto','clear','windy','drizzle','rain','heavy','storm'].includes(s.settings.weather),aspectOk=s.settings.aspect===undefined||['free','16:9','9:16','1:1','4:3'].includes(s.settings.aspect),layoutOk=['hideLeft','hideRight','hideBottom'].every(k=>s.settings[k]===undefined||typeof s.settings[k]==='boolean');
+ const ch=s.settings.audioChannels;
+ const channelsOk=ch===undefined||(ch&&typeof ch==='object'&&!Array.isArray(ch)&&['lin','water','weather','wildlife','sfx'].every(k=>ch[k]===undefined||(ch[k]&&typeof ch[k]==='object'&&typeof ch[k].enabled==='boolean'&&num(ch[k].volume)&&ch[k].volume>=0&&ch[k].volume<=1)));
+ const subOk=s.settings.linSubtitle===undefined||typeof s.settings.linSubtitle==='boolean';
+ return [1,60,600,3600,21600,86400].includes(s.settings.speed)&&num(s.settings.feedingHours)&&s.settings.feedingHours>0&&soundOk&&volumeOk&&weatherOk&&aspectOk&&layoutOk&&channelsOk&&subOk
 }

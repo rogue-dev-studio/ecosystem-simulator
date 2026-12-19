@@ -21,42 +21,110 @@
   </div>
   <section class="control-section"><div class="section-head"><h3>Perawatan</h3><i data-lucide="sliders-horizontal"></i></div>
    <button class="btn feed-btn" id="feed-btn"><i data-lucide="utensils"></i> Beri pakan <span id="feed-mass">29 g</span></button>
-   <button class="btn subtle" id="feed-point" title="Klik permukaan air untuk memberi pakan"><i data-lucide="mouse-pointer-2"></i> Sebar di titik kolam</button>
+   <button class="btn subtle" id="feed-point" title="Klik permukaan kolam agar Lin berjalan dan menebar pakan di titik tersebut"><i data-lucide="mouse-pointer-2"></i> Sebar di titik kolam</button>
    <div class="toggle-row"><div><strong>Pakan otomatis</strong><small id="feeding-label">Setiap 8 jam simulasi</small></div><label class="switch"><input type="checkbox" id="auto-feed" checked><span></span></label></div>
    <div class="toggle-row"><div><strong>Filter air</strong><small>Kurangi limbah</small></div><label class="switch"><input type="checkbox" id="filter" checked><span></span></label></div>
    <div class="toggle-row"><div><strong>Aerator</strong><small>Jaga oksigen</small></div><label class="switch"><input type="checkbox" id="aerator" checked><span></span></label></div>
    <div class="toggle-row"><div><strong>Perkembangbiakan</strong><small>Telur & penetasan</small></div><label class="switch"><input type="checkbox" id="breeding" checked><span></span></label></div>
+  </section>
+  <section class="control-section"><div class="section-head"><h3>Aksi Lin</h3><span class="lin-state-tag" id="lin-state-label">Di gubuk</span></div>
+   <div class="lin-actions">
+    <button class="btn subtle" id="lin-stroll" title="Ajak Lin berjalan di tepi kolam"><i data-lucide="footprints"></i> Jalan</button>
+    <button class="btn subtle" id="lin-inspect" title="Minta Lin memeriksa air & ikan"><i data-lucide="eye"></i> Cek air</button>
+    <button class="btn subtle" id="lin-stretch" title="Ajak Lin peregangan di rumput"><i data-lucide="activity"></i> Regang</button>
+    <button class="btn subtle" id="lin-dance" title="Ajak Lin menari di taman"><i data-lucide="music"></i> Menari</button>
+    <button class="btn subtle" id="lin-rest" title="Minta Lin istirahat di gubuk"><i data-lucide="home"></i> Ke gubuk</button>
+    <button class="btn subtle" id="lin-sleep" title="Minta Lin tidur di tikar gubuk"><i data-lucide="moon"></i> Tidur</button>
+    <button class="btn subtle" id="lin-wave" title="Sapa Lin agar melambaikan tangan"><i data-lucide="hand"></i> Sapa</button>
+    <button class="btn subtle" id="lin-auto" title="Kembalikan Lin ke perilaku otomatis"><i data-lucide="sparkles"></i> Otomatis</button>
+   </div>
   </section>
   <section class="control-section bottom-controls"><div class="section-head"><h3>Waktu simulasi</h3><i data-lucide="timer"></i></div><label for="speed" class="label">Kecepatan</label><select id="speed"><option value="1">1× — Real-time</option><option value="60">60× — 1 menit/detik</option><option value="600">600× — 10 menit/detik</option><option value="3600">3.600× — 1 jam/detik</option><option value="21600">21.600× — 6 jam/detik</option><option value="86400">86.400× — 1 hari/detik</option></select>
   <div class="speed-note"><i data-lucide="info"></i> Percepat waktu untuk melihat telur dan pertumbuhan ikan.</div></section>
   <footer class="panel-footer"><span id="persist-status"><i data-lucide="database"></i> Lokal · Autosave</span><span>v1.0</span></footer>
  </aside>
  <section class="center">
-  <div class="view-header"><div><h2>Kolam taman</h2><div class="subtle-text">Habitat air tawar · 9 × 6 m</div></div><div class="view-actions"><button class="btn subtle" id="lighting-btn" title="Ubah pencahayaan"><i data-lucide="sun"></i><span>Siang</span></button><button id="full-btn" class="icon-btn" title="Layar penuh"><i data-lucide="maximize-2"></i></button></div></div>
-  <div class="viewport" id="viewport"><canvas id="scene" aria-label="Kolam ikan 3D interaktif"></canvas>
+  <div class="view-header"><div><h2>Kolam taman</h2><div class="subtle-text">Habitat air tawar · 9 × 6 m</div></div><div class="view-actions"><button class="btn subtle" id="weather-btn" title="Ubah cuaca"><i data-lucide="cloud-sun"></i><span>Otomatis</span></button><button class="btn subtle" id="sound-btn" title="Aktifkan suara alam" aria-pressed="false"><i data-lucide="volume-x"></i><span>Suara</span></button><button class="btn subtle audio-on" id="lin-voice-btn" title="Matikan suara Lin" aria-pressed="true"><i data-lucide="mic"></i><span>Lin</span></button><button class="btn subtle" id="lighting-btn" title="Ubah pencahayaan"><i data-lucide="sun"></i><span>Siang</span></button><div class="layout-tools"><button id="toggle-left" class="icon-btn panel-shown" title="Sembunyikan panel kiri" aria-pressed="true"><i data-lucide="panel-left"></i></button><button id="toggle-bottom" class="icon-btn panel-shown" title="Sembunyikan bar kamera" aria-pressed="true"><i data-lucide="panel-bottom"></i></button><button id="toggle-right" class="icon-btn panel-shown" title="Sembunyikan panel kanan" aria-pressed="true"><i data-lucide="panel-right"></i></button></div><button id="full-btn" class="icon-btn" title="Layar penuh"><i data-lucide="maximize-2"></i></button></div></div>
+  <div class="viewport-stage" id="viewport-stage"><div class="viewport" id="viewport"><canvas id="scene" aria-label="Kolam ikan 3D interaktif"></canvas>
+   <div class="lin-subtitle hidden" id="lin-subtitle" aria-live="polite"><span class="sub-speaker">Lin</span><span id="lin-subtitle-text"></span></div>
    <div class="loading" id="loading"><div class="loading-spin"></div><strong>Menyiapkan ekosistem 3D</strong><span>Memuat geometri dan material</span></div>
-   <div class="scene-top"><div class="scene-label"><span class="status-dot"></span><span id="scene-status">REAL-TIME</span></div><div class="camera-tools"><button data-camera="orbit" class="cam active" title="Tampilan perspektif"><i data-lucide="box"></i><span>3D</span></button><button data-camera="top" class="cam" title="Tampilan atas"><i data-lucide="scan"></i><span>Atas</span></button><button data-camera="water" class="cam" title="Tampilan permukaan"><i data-lucide="waves"></i><span>Air</span></button><button data-camera="follow" class="cam" title="Ikuti ikan terpilih"><i data-lucide="focus"></i><span>Ikuti</span></button></div></div>
-   <div class="scene-bottom"><div class="scene-help"><i data-lucide="mouse"></i> Drag: orbit <span>·</span> Scroll: zoom <span>·</span> Klik: pilih ikan</div><div class="scene-badges"><span id="fps">— FPS</span><button class="bin-btn" id="zoom-out" title="Perkecil"><i data-lucide="minus"></i></button><button class="bin-btn" id="zoom-in" title="Perbesar"><i data-lucide="plus"></i></button></div></div>
-   <div class="selected-float hidden" id="selected-float"></div>
+  </div></div>
+  <div class="viewport-bar">
+   <div class="camera-tools"><button data-camera="orbit" class="cam active" title="Tampilan perspektif"><i data-lucide="box"></i><span>3D</span></button><button data-camera="top" class="cam" title="Tampilan atas"><i data-lucide="scan"></i><span>Atas</span></button><button data-camera="water" class="cam" title="Tampilan permukaan"><i data-lucide="waves"></i><span>Air</span></button><button data-camera="follow" class="cam" title="Ikuti ikan terpilih"><i data-lucide="focus"></i><span>Ikuti</span></button></div>
+   <label class="pov-box" id="lin-pov-box" title="Kamera mengikuti Lin"><i data-lucide="video"></i><select id="lin-pov" aria-label="Kamera POV Lin"><option value="off">Kamera: Kolam</option><option value="lin-front">Lin · Depan</option><option value="lin-back">Lin · Belakang</option><option value="lin-side">Lin · Samping</option><option value="lin-orbit">Lin · Sinematik</option><option value="lin-pov">Lin · Mata (POV)</option></select></label>
+   <div class="zoom-tools"><button class="bin-btn" id="zoom-out" title="Perkecil"><i data-lucide="minus"></i></button><button class="bin-btn" id="zoom-in" title="Perbesar"><i data-lucide="plus"></i></button></div>
+   <label class="aspect-box" title="Aspek rasio viewport"><i data-lucide="ratio"></i><select id="aspect-ratio" aria-label="Aspek rasio"><option value="free">Bebas</option><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="4:3">4:3</option></select></label>
+   <div class="scene-help"><i data-lucide="mouse"></i> Drag: orbit <span>·</span> Scroll: zoom <span>·</span> Sentuh: ikan, air, rumput, satwa</div>
+   <div class="viewport-meta"><div class="selected-float hidden" id="selected-float"></div><div class="scene-label"><span class="status-dot"></span><span id="scene-status">REAL-TIME</span></div><span id="fps" class="fps-badge">— FPS</span></div>
   </div>
-  <div class="timebar"><button id="pause-btn" class="play" title="Jeda simulasi"><i data-lucide="pause"></i></button><div class="time-details"><span>WAKTU SIMULASI</span><strong id="sim-time">--</strong></div><div class="time-progress"><div id="day-progress"></div></div><span class="speed-pill" id="speed-indicator">1×</span><button id="skip-day" class="btn subtle" title="Majukan satu hari simulasi"><i data-lucide="fast-forward"></i><span>+1 hari</span></button></div>
-  <div class="stats-grid"><div class="stat-card"><div class="stat-icon"><i data-lucide="fish"></i></div><div><span>Populasi</span><strong id="fish-count">12</strong><small id="species-count">4 spesies</small></div></div><div class="stat-card"><div class="stat-icon gold"><i data-lucide="egg"></i></div><div><span>Telur</span><strong id="egg-count">0</strong><small id="egg-clutches">0 kelompok</small></div></div><div class="stat-card"><div class="stat-icon"><i data-lucide="sprout"></i></div><div><span>Menetas</span><strong id="birth-count">0</strong><small>Sejak awal</small></div></div><div class="stat-card"><div class="stat-icon rose"><i data-lucide="heart-pulse"></i></div><div><span>Kesehatan</span><strong id="avg-health">98%</strong><small id="death-count">0 kematian</small></div></div></div>
-  <div class="activity-bar"><span class="activity-label"><i data-lucide="activity"></i> Aktivitas terakhir</span><span id="latest-event">Ekosistem kolam dimulai.</span><button id="show-log" class="text-btn">Lihat log <i data-lucide="chevron-right"></i></button></div>
  </section>
  <aside class="right panel">
-   <div class="panel-head"><div><span class="eyebrow">POPULASI</span><h2>Ikan kolam</h2></div><button id="add-btn" class="icon-btn primary" title="Tambah ikan"><i data-lucide="plus"></i></button></div>
-   <div class="tabs"><button data-tab="fish" class="active">Daftar ikan <span id="tab-count">12</span></button><button data-tab="eggs">Telur <span id="tab-eggs">0</span></button><button data-tab="log">Log</button></div>
+   <div class="panel-head"><div><span class="eyebrow">KONTROL & DATA</span><h2>Panel kolam</h2></div><button id="add-btn" class="icon-btn primary" title="Tambah ikan"><i data-lucide="plus"></i></button></div>
+   <div class="tabs" role="tablist">
+    <button data-tab="fish" class="active" role="tab">Ikan <span id="tab-count">12</span></button>
+    <button data-tab="eggs" role="tab">Telur <span id="tab-eggs">0</span></button>
+    <button data-tab="time" role="tab">Waktu</button>
+    <button data-tab="stats" role="tab">Ringkas</button>
+    <button data-tab="audio" role="tab">Suara</button>
+    <button data-tab="log" role="tab">Log</button>
+   </div>
    <div id="fish-tab" class="tab-content">
     <div class="filters"><label class="search"><i data-lucide="search"></i><input id="search" placeholder="Cari ikan…" autocomplete="off"></label><select id="species-filter" aria-label="Filter spesies"><option value="all">Semua spesies</option><option value="koi">Koi</option><option value="goldfish">Goldfish</option><option value="shubunkin">Shubunkin</option><option value="carp">Common carp</option></select></div>
     <div class="fish-list" id="fish-list"></div>
-    <div class="inspector" id="inspector"><div class="empty-state"><i data-lucide="mouse-pointer-click"></i><strong>Pilih seekor ikan</strong><span>Klik ikan di kolam atau dari daftar untuk melihat datanya.</span></div></div>
+    <div class="inspector" id="inspector"><div class="empty-state"><i data-lucide="mouse-pointer-click"></i><strong>Pilih objek ekosistem</strong><span>Klik ikan, satwa, Lin, bebatuan, atau tanaman di kolam untuk melihat informasinya.</span></div></div>
     <button class="btn subtle wide" id="export-csv"><i data-lucide="file-spreadsheet"></i> Export data ikan (CSV)</button>
    </div>
    <div id="eggs-tab" class="tab-content hidden"><div class="tab-info" id="eggs-list"></div></div>
+   <div id="time-tab" class="tab-content hidden">
+    <div class="timebar right-timebar">
+     <button id="pause-btn" class="play" title="Jeda simulasi"><i data-lucide="pause"></i></button>
+     <div class="time-details"><span>WAKTU SIMULASI</span><strong id="sim-time">--</strong></div>
+     <div class="time-progress"><div id="day-progress"></div></div>
+     <div class="timebar-row"><span class="speed-pill" id="speed-indicator">1×</span><button id="skip-day" class="btn subtle" title="Majukan satu hari simulasi"><i data-lucide="fast-forward"></i><span>+1 hari</span></button></div>
+    </div>
+   </div>
+   <div id="stats-tab" class="tab-content hidden">
+    <div class="stats-grid right-stats">
+     <div class="stat-card"><div class="stat-icon"><i data-lucide="fish"></i></div><div><span>Populasi</span><strong id="fish-count">12</strong><small id="species-count">4 spesies</small></div></div>
+     <div class="stat-card"><div class="stat-icon gold"><i data-lucide="egg"></i></div><div><span>Telur</span><strong id="egg-count">0</strong><small id="egg-clutches">0 kelompok</small></div></div>
+     <div class="stat-card"><div class="stat-icon"><i data-lucide="sprout"></i></div><div><span>Menetas</span><strong id="birth-count">0</strong><small>Sejak awal</small></div></div>
+     <div class="stat-card"><div class="stat-icon rose"><i data-lucide="heart-pulse"></i></div><div><span>Kesehatan</span><strong id="avg-health">98%</strong><small id="death-count">0 kematian</small></div></div>
+    </div>
+    <div class="activity-bar right-activity"><span class="activity-label"><i data-lucide="activity"></i> Aktivitas terakhir</span><span id="latest-event">Ekosistem kolam dimulai.</span><button id="show-log" class="text-btn">Lihat log <i data-lucide="chevron-right"></i></button></div>
+   </div>
+   <div id="audio-tab" class="tab-content hidden">
+    <div class="audio-mixer">
+     <div class="audio-card master-card">
+      <div class="audio-card-head"><div class="audio-card-title"><i data-lucide="volume-2"></i><div><strong>Suara utama</strong><small>Mute &amp; volume keseluruhan</small></div></div><label class="switch"><input type="checkbox" id="mix-master-enabled" checked><span></span></label></div>
+      <div class="audio-slider-row"><input type="range" id="mix-master-volume" min="0" max="100" step="1" value="65" aria-label="Volume utama"><strong id="mix-master-value">65%</strong></div>
+     </div>
+     <div class="audio-card">
+      <div class="audio-card-head"><div class="audio-card-title"><i data-lucide="mic"></i><div><strong>Suara Lin</strong><small>Dialog Bahasa Indonesia (TTS)</small></div></div><label class="switch"><input type="checkbox" id="ch-lin-enabled" checked><span></span></label></div>
+      <div class="audio-slider-row"><input type="range" id="ch-lin-volume" min="0" max="100" step="1" value="85" aria-label="Volume suara Lin"><strong id="ch-lin-value">85%</strong></div>
+      <div class="toggle-row audio-sub-toggle"><div><strong>Subtitle Lin</strong><small>Teks dialog di viewport</small></div><label class="switch"><input type="checkbox" id="lin-subtitle-enabled" checked><span></span></label></div>
+     </div>
+     <div class="audio-card">
+      <div class="audio-card-head"><div class="audio-card-title"><i data-lucide="waves"></i><div><strong>Air &amp; kolam</strong><small>Riak, filter, aerator</small></div></div><label class="switch"><input type="checkbox" id="ch-water-enabled" checked><span></span></label></div>
+      <div class="audio-slider-row"><input type="range" id="ch-water-volume" min="0" max="100" step="1" value="100" aria-label="Volume air dan kolam"><strong id="ch-water-value">100%</strong></div>
+     </div>
+     <div class="audio-card">
+      <div class="audio-card-head"><div class="audio-card-title"><i data-lucide="cloud-rain"></i><div><strong>Cuaca &amp; hujan</strong><small>Angin, gerimis, hujan, petir</small></div></div><label class="switch"><input type="checkbox" id="ch-weather-enabled" checked><span></span></label></div>
+      <div class="audio-slider-row"><input type="range" id="ch-weather-volume" min="0" max="100" step="1" value="100" aria-label="Volume cuaca dan hujan"><strong id="ch-weather-value">100%</strong></div>
+     </div>
+     <div class="audio-card">
+      <div class="audio-card-head"><div class="audio-card-title"><i data-lucide="bird"></i><div><strong>Satwa alam</strong><small>Burung, jangkrik, katak</small></div></div><label class="switch"><input type="checkbox" id="ch-wildlife-enabled" checked><span></span></label></div>
+      <div class="audio-slider-row"><input type="range" id="ch-wildlife-volume" min="0" max="100" step="1" value="100" aria-label="Volume satwa alam"><strong id="ch-wildlife-value">100%</strong></div>
+     </div>
+     <div class="audio-card">
+      <div class="audio-card-head"><div class="audio-card-title"><i data-lucide="audio-lines"></i><div><strong>Efek interaksi</strong><small>Pakan, percikan, rumput, daun</small></div></div><label class="switch"><input type="checkbox" id="ch-sfx-enabled" checked><span></span></label></div>
+      <div class="audio-slider-row"><input type="range" id="ch-sfx-volume" min="0" max="100" step="1" value="100" aria-label="Volume efek interaksi"><strong id="ch-sfx-value">100%</strong></div>
+     </div>
+    </div>
+   </div>
    <div id="log-tab" class="tab-content hidden"><div class="tab-info" id="log-list"></div></div>
  </aside>
 </main>
 <dialog id="add-dialog"><form id="add-form"><div class="dialog-head"><div><div class="eyebrow">POPULASI</div><h2>Tambah ikan</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Tutup"><i data-lucide="x"></i></button></div><label>Spesies<select id="add-species"><option value="koi">Koi</option><option value="goldfish">Goldfish</option><option value="shubunkin">Shubunkin</option><option value="carp">Common carp</option></select></label><div class="form-grid"><label>Jumlah<input id="add-count" type="number" min="1" max="12" value="2" required></label><label>Jenis kelamin<select id="add-sex"><option value="mixed">Campuran</option><option value="M">Jantan</option><option value="F">Betina</option></select></label></div><div class="form-grid"><label>Usia<select id="add-age"><option value="adult">Dewasa</option><option value="juvenile">Juvenil</option><option value="fry">Burayak</option></select></label><label>Warna dasar<input type="color" id="add-color" value="#ef8c36"></label></div><label>Pola<select id="add-pattern"><option value="spotted">Bercorak</option><option value="solid">Solid</option></select></label><p class="muted" id="capacity"></p><button class="btn primary wide" type="submit">Tambahkan ke kolam</button></form></dialog>
-<dialog id="settings-dialog"><div class="dialog-head"><div><div class="eyebrow">ROGUE POND</div><h2>Pengaturan</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Tutup"><i data-lucide="x"></i></button></div><label>Pencahayaan<select id="lighting"><option value="day">Siang (visual jelas)</option><option value="real">Ikuti waktu lokal</option><option value="night">Malam</option></select></label><label>Kualitas grafis<select id="graphics"><option value="high">Tinggi — Bayangan PBR</option><option value="low">Ringan — Tanpa bayangan</option></select></label><label>Interval pakan otomatis<select id="feed-interval"><option value="4">4 jam simulasi</option><option value="8">8 jam simulasi</option><option value="12">12 jam simulasi</option><option value="24">24 jam simulasi</option></select></label><p class="muted">Data simulasi disimpan pada browser ini. Backup untuk memindahkannya ke perangkat lain.</p><div class="form-grid"><button id="backup-btn" class="btn subtle"><i data-lucide="download"></i> Backup JSON</button><button id="import-btn" class="btn subtle"><i data-lucide="upload"></i> Impor JSON</button></div><input type="file" id="import-file" accept=".json,application/json" hidden><button id="reset-btn" class="btn danger wide"><i data-lucide="trash-2"></i> Reset ekosistem</button><div class="legal-note">Simulasi edukatif, bukan model biologis atau panduan perawatan ikan yang tervalidasi secara ilmiah.</div></dialog>
+<dialog id="settings-dialog"><div class="dialog-head"><div><div class="eyebrow">ROGUE POND</div><h2>Pengaturan</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Tutup"><i data-lucide="x"></i></button></div><label>Pencahayaan<select id="lighting"><option value="day">Siang (visual jelas)</option><option value="real">Ikuti waktu lokal</option><option value="night">Malam</option></select></label><label>Cuaca<select id="weather"><option value="auto">Otomatis (berubah alami)</option><option value="clear">Cerah</option><option value="windy">Berangin</option><option value="drizzle">Gerimis</option><option value="rain">Hujan</option><option value="heavy">Hujan lebat</option><option value="storm">Badai petir</option></select></label><label>Kualitas grafis<select id="graphics"><option value="high">Tinggi — Bayangan PBR</option><option value="low">Ringan — Tanpa bayangan</option></select></label><label>Interval pakan otomatis<select id="feed-interval"><option value="4">4 jam simulasi</option><option value="8">8 jam simulasi</option><option value="12">12 jam simulasi</option><option value="24">24 jam simulasi</option></select></label><div class="toggle-row dialog-toggle"><div><strong>Suara alam</strong><small>Air, angin, burung & malam</small></div><label class="switch"><input type="checkbox" id="sound-enabled" checked><span></span></label></div><label class="range-label"><span class="range-head"><span>Volume suara alam</span><strong id="sound-volume-value">65%</strong></span><input type="range" id="sound-volume" min="0" max="100" step="1" value="65"></label><p class="muted">Data simulasi disimpan pada browser ini. Backup untuk memindahkannya ke perangkat lain.</p><div class="form-grid"><button id="backup-btn" class="btn subtle"><i data-lucide="download"></i> Backup JSON</button><button id="import-btn" class="btn subtle"><i data-lucide="upload"></i> Impor JSON</button></div><input type="file" id="import-file" accept=".json,application/json" hidden><button id="reset-btn" class="btn danger wide"><i data-lucide="trash-2"></i> Reset ekosistem</button><div class="legal-note">Simulasi edukatif, bukan model biologis atau panduan perawatan ikan yang tervalidasi secara ilmiah.</div></dialog>
 <div id="toast" role="status"></div><script type="module" src="./src/main.js"></script>
 </body></html>
